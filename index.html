@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eaf1f4"><title>BRICKBARN · Simulation Lab</title>
+<meta name="api-base-url" content="">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="importmap">{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+  }
+}</script>
+</head>
+<body>
+<div class="app-shell">
+<header class="topbar">
+  <div class="brand"><span class="brand-mark"><span>🐷</span></span><div><div class="brand-title">BRICK<span>BARN</span></div><div class="brand-sub">AFRICAN SWINE FEVER · TRANSMISSION LAB</div></div></div>
+  <div class="top-metrics"><div class="top-metric"><div class="metric-icon">◈</div><div><strong>3</strong><small>PATHWAYS</small></div></div><div class="top-metric"><div class="metric-icon amber">▣</div><div><strong>3</strong><small>TIMINGS</small></div></div><div class="top-metric"><div class="metric-icon orchid">↻</div><div><strong>270</strong><small>EXPERIMENT RUNS</small></div></div></div>
+  <div class="status-stack"><span class="status-chip"><i id="apiDot" class="dot"></i><span id="apiStatus">Connecting to backend…</span></span><span id="simulationStatus" class="simulation-status">Checking simulation</span></div>
+</header>
+<section class="main-grid">
+ <aside class="panel controls-panel">
+   <div class="panel-title"><span class="heading-icon">☷</span><div>SIMULATION CONTROLS <small>Design an outbreak scenario</small></div></div>
+   <section class="control-section"><h3><span>01</span> TRANSMISSION PATHWAY</h3>
+     <label class="pick"><input type="radio" name="pathway" value="direct" checked><span class="pick-icon direct">⟷</span><span>Direct contact<small>Pig-to-pig contact</small></span><b></b></label>
+     <label class="pick"><input type="radio" name="pathway" value="indirect"><span class="pick-icon indirect">◉</span><span>Indirect exposure<small>Contaminated environment</small></span><b></b></label>
+     <label class="pick"><input type="radio" name="pathway" value="vector"><span class="pick-icon vector">✣</span><span>Vector-borne<small>Hypothetical soft-tick vector</small></span><b></b></label>
+     <label class="pick exploratory"><input type="radio" name="pathway" value="all"><span class="pick-icon all">✦</span><span>Mixed pathways<small>Explore only · outside 3×3</small></span><b></b></label>
+   </section>
+   <section class="control-section"><h3><span>02</span> INTERVENTION TIMING</h3>
+      <label class="timing"><input type="radio" name="timing" value="none"><span class="radio-circle"></span><div><strong>No intervention</strong><small>Observe the uncontrolled scenario</small></div></label>
+      <label class="timing"><input type="radio" name="timing" value="early" checked><span class="radio-circle"></span><div><strong>Early intervention</strong><small>Controls activate on Day 3</small></div><i>DAY 03</i></label>
+      <label class="timing"><input type="radio" name="timing" value="late"><span class="radio-circle"></span><div><strong>Late intervention</strong><small>Controls activate on Day 15</small></div><i>DAY 15</i></label>
+   </section>
+   <section class="control-section"><h3><span>03</span> FARM SETUP</h3>
+      <div class="range-field"><div><label for="population">Population</label><output id="populationValue">120 pigs</output></div><input id="population" type="range" min="20" max="360" value="120" step="10"></div>
+      <div class="range-field"><div><label for="pens">Number of pens</label><output id="pensValue">10 pens</output></div><input id="pens" type="range" min="2" max="18" value="10"></div>
+      <div class="range-field"><div><label for="initial">Initially infectious</label><output id="initialValue">2 pigs</output></div><input id="initial" type="range" min="1" max="360" value="2"></div>
+      <div class="control-pair"><label for="days">Simulation duration<select id="days"><option>30</option><option selected>60</option><option>90</option><option>120</option></select></label><label for="seed">Random seed<input id="seed" type="number" value="42" min="0" max="100000000" required></label></div>
+   </section>
+   <details class="control-section advanced-controls"><summary><span>04</span> DISEASE & INTERVENTION PARAMETERS</summary>
+     <div class="parameter-grid">
+       <label>Latent period (days)<input id="latentDays" type="number" min="0" max="30" step="0.1" value="3" required></label>
+       <label>Infectious period (days)<input id="infectiousDays" type="number" min="0" max="60" step="0.1" value="6" required></label>
+       <label>Disease mortality<input id="mortality" type="number" min="0" max="1" step="0.01" value="0.93" required></label>
+       <label>Direct transmission β<input id="directBeta" type="number" min="0" max="20" step="0.05" value="1.55" required></label>
+       <label>Indirect transmission β<input id="indirectBeta" type="number" min="0" max="20" step="0.05" value="1.55" required></label>
+       <label>Vector transmission β<input id="vectorBeta" type="number" min="0" max="20" step="0.05" value="1.65" required></label>
+       <label>Direct effectiveness<input id="directEffectiveness" type="number" min="0" max="1" step="0.01" value="0.78" required></label>
+       <label>Indirect effectiveness<input id="indirectEffectiveness" type="number" min="0" max="1" step="0.01" value="0.84" required></label>
+       <label>Vector effectiveness<input id="vectorEffectiveness" type="number" min="0" max="1" step="0.01" value="0.84" required></label>
+     </div>
+   </details>
+   <div class="control-actions"><button id="resetBtn" class="btn btn-secondary">↺ Reset scenario</button><button id="playSideBtn" class="btn btn-primary">▶ Start simulation</button></div>
+ </aside>
+ <main class="world-column">
+   <div class="world-panel" id="simulationPanel">
+     <div class="world-toolbar"><div class="date-chip"><span class="eyebrow">SIMULATION CLOCK</span><div><strong id="dayLabel">DAY — <em>/ 60</em></strong><span class="clock-sep"></span><strong id="hourLabel">—</strong><span id="activityLabel" class="activity-tag">Waiting for Python API</span></div></div><div class="playback"><button class="icon-button" id="fullscreenBtn" title="Enter fullscreen" aria-label="Enter fullscreen">⛶</button><button class="icon-button" id="stepBtn" title="Advance 4 simulated hours">⏭</button><button class="icon-button primary-round" id="playBtn" title="Play or pause">▶</button><div class="speed-select"><button data-speed="1" class="active">1×</button><button data-speed="2">2×</button><button data-speed="4">4×</button></div></div></div>
+     <div class="viewport" id="viewport"><canvas id="fallbackCanvas"></canvas><div class="world-scrim top"></div><div class="world-scrim bottom"></div>
+       <div class="world-legend"><span><i class="state-s"></i>Healthy</span><span><i class="state-e"></i>Exposed</span><span><i class="state-i"></i>Infectious</span><span><i class="state-d"></i>Dead</span><span><i class="state-v"></i>Survivor</span></div>
+       <button id="cameraBtn" class="camera-button" title="Reset camera view">⌖ <span>Reset view</span></button>
+     </div>
+     <div class="world-bottom"><div class="transmission-indicator"><span id="pathIcon">◈</span><div><small>ACTIVE TRANSMISSION</small><strong id="pathLabel">Waiting for simulation</strong></div></div><div class="intervention-indicator"><i id="interventionDot"></i><div><small>BIOSECURITY STATUS</small><strong id="interventionLabel">No simulation data</strong></div></div><div class="scene-key"><span class="red-beam"></span> Direct <span class="blue-beam"></span> Indirect <span class="purple-beam"></span> Vector</div></div>
+   </div>
+ </main>
+ </section>
+ <section class="panel analytics-panel">
+    <div class="panel-title"><span class="heading-icon sky">▦</span><div>LIVE FARM ANALYTICS <small>Updates after every simulated step</small></div></div>
+    <div class="stats-grid overview-stats">
+      <div class="stat-card"><div><span>POPULATION</span><strong id="statPopulation">—</strong></div><span class="stat-symbol teal">♙</span></div>
+      <div class="stat-card"><div><span>EVER INFECTED</span><strong id="statInfected">—</strong></div><span class="stat-symbol red">✳</span></div>
+      <div class="stat-card"><div><span>PEAK INFECTIOUS</span><strong id="statPeak">—</strong></div><span class="stat-symbol gold">⌁</span></div>
+      <div class="stat-card"><div><span>DEATHS (ASF)</span><strong id="statDeaths">—</strong></div><span class="stat-symbol gray">✚</span></div>
+    </div>
+    <div class="health-stats">
+      <div class="health-stat"><i class="state-s"></i><span>Susceptible</span><strong id="healthS">—</strong></div>
+      <div class="health-stat"><i class="state-e"></i><span>Exposed</span><strong id="healthE">—</strong></div>
+      <div class="health-stat"><i class="state-i"></i><span>Infectious</span><strong id="healthI">—</strong></div>
+      <div class="health-stat"><i class="state-d"></i><span>Dead</span><strong id="healthD">—</strong></div>
+      <div class="health-stat"><i class="state-r"></i><span>Removed</span><strong id="healthR">—</strong></div>
+      <div class="health-stat"><i class="state-v"></i><span>Survivors</span><strong id="healthV">—</strong></div>
+    </div>
+    <div class="analytics-content">
+      <section class="side-card curve"><div class="side-card-title"><strong>◷ &nbsp; Epidemic curve</strong><span id="chartRunLabel">POPULATION</span></div><canvas id="chartCanvas" height="380" aria-label="Epidemic population graph, fitted to all recorded data"></canvas><div class="chart-legend"><span><i class="state-s"></i> Susceptible (S)</span><span><i class="state-e"></i> Exposed (E)</span><span><i class="state-i"></i> Infectious (I)</span><span><i class="state-d"></i> Dead (D)</span><span><i class="state-r"></i> Removed (R)</span><span><i class="state-v"></i> Survivors (V)</span></div></section>
+      <div class="analytics-side">
+        <section class="side-card infection-route"><div class="side-card-title"><strong>▤ &nbsp; Infections by pathway</strong><span>NEW CASES</span></div><div class="route-row"><div><span><i class="route-dot red"></i>Direct contact</span><strong id="routeDirect">—</strong></div><div class="progress"><i id="barDirect" class="red"></i></div></div><div class="route-row"><div><span><i class="route-dot blue"></i>Indirect exposure</span><strong id="routeIndirect">—</strong></div><div class="progress"><i id="barIndirect" class="blue"></i></div></div><div class="route-row"><div><span><i class="route-dot purple"></i>Vector-borne</span><strong id="routeVector">—</strong></div><div class="progress"><i id="barVector" class="purple"></i></div></div></section>
+        <section class="side-card event-log"><div class="side-card-title"><strong>≡ &nbsp; Recent events</strong><span>LIVE FEED</span></div><div id="events"><div class="empty-events">Events will appear as the outbreak progresses.</div></div></section>
+      </div>
+    </div>
+ </section>
+ <section class="panel recorder-panel">
+   <div class="recorder-heading"><div><div class="recorder-title">SIMULATION RUN RECORDER</div><p id="recorderStatus">Start a simulation to record backend results.</p></div><div class="recorder-actions"><label class="run-history-label" for="runHistorySelect">Run history</label><select id="runHistorySelect" aria-label="Select a recorded simulation run"><option value="">No saved runs</option></select><input id="recordSearch" type="search" placeholder="Search this run" aria-label="Search recorded time steps"><button id="clearRunBtn" class="btn btn-secondary" type="button" disabled>Clear Run Record</button><button id="clearAllRunsBtn" class="btn btn-secondary" type="button">Clear All Runs</button><button id="currentCsvBtn" class="btn btn-secondary" disabled>↓ Download Current Run (CSV)</button><button id="eventsCsvBtn" class="btn btn-secondary" disabled>↓ Download Event Log (CSV)</button></div></div>
+   <div class="recorder-meta">
+     <div><span>RUN ID</span><strong id="recordRunId">—</strong></div><div><span>RANDOM SEED</span><strong id="recordSeed">—</strong></div><div><span>PATHWAY</span><strong id="recordPathway">—</strong></div><div><span>INTERVENTION</span><strong id="recordTiming">—</strong></div><div><span>SIMULATION TIME</span><strong id="recordClock">—</strong></div><div><span>OUTBREAK DURATION</span><strong id="recordDuration">—</strong></div>
+   </div>
+   <div class="recorder-table-wrap"><table class="recorder-table"><thead><tr><th>Run ID</th><th>Seed</th><th>Pathway</th><th>Intervention</th><th>Day</th><th>Time</th><th>S</th><th>E</th><th>I</th><th>D</th><th>R</th><th>V</th><th>New (step)</th><th>New (day)</th><th>Cumulative infections</th><th>Total deaths</th><th>Peak I</th><th>Peak day</th><th>Duration</th></tr></thead><tbody id="recordRows"><tr><td colspan="19" class="recorder-empty">No backend run recorded yet.</td></tr></tbody></table></div>
+ </section>
+<section class="panel experiment-panel">
+ <div class="lab-top"><div class="lab-heading"><div class="lab-symbol">⚗</div><div><div class="lab-title">THE 3 × 3 EXPERIMENT LAB <span class="lab-badge">270 RUNS</span></div></div></div><div class="lab-actions"><select id="labMetric"><option value="total_infections">Total infections · mean ± SD</option><option value="deaths">ASF deaths · mean ± SD</option><option value="peak_infectious">Peak infectious · mean ± SD</option><option value="duration">Outbreak duration · mean ± SD</option><option value="susceptible">Final susceptible · mean ± SD</option><option value="peak_day">Peak infection day · mean ± SD</option></select><button id="experimentBtn" class="btn btn-primary">▶ Run 270 trials</button><button id="experimentCsvBtn" class="btn btn-secondary" disabled>↓ Download Experiment Results (CSV)</button></div></div>
+ <div class="lab-content"><div class="table-holder"><table id="labTable"><thead><tr><th>TRANSMISSION PATHWAY</th><th>NO INTERVENTION</th><th>EARLY · DAY 3</th><th>LATE · DAY 15</th></tr></thead><tbody><tr data-pathway="direct"><th><span class="path-pill red">⟷</span> Direct contact</th><td>—</td><td>—</td><td>—</td></tr><tr data-pathway="indirect"><th><span class="path-pill blue">◉</span> Indirect exposure</th><td>—</td><td>—</td><td>—</td></tr><tr data-pathway="vector"><th><span class="path-pill purple">✣</span> Vector-borne*</th><td>—</td><td>—</td><td>—</td></tr></tbody></table></div><div class="lab-summary"><div class="summary-label">EXPERIMENT STATUS</div><strong id="labProgressTitle">Ready to compare</strong><p id="labProgressDesc">Run the full 3 × 3 design to calculate results from your selected parameters.</p><div class="progress-track"><div id="labProgress"></div></div><div class="lab-facts"><span>9 <small>CONDITIONS</small></span><span>30 <small>RUNS EACH</small></span><span>270 <small>TOTAL RUNS</small></span></div></div></div>
+ <div class="lab-footer"><span id="labFooterStatus">Awaiting experiment</span></div>
+</section>
+</div>
+<script defer src="/assets/app.js"></script>
+<script type="module" src="/assets/scene.js"></script>
+</body></html>

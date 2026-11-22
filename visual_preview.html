@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#091622"><title>BRICKBARN · ASF 3D Simulation Lab</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+:root{--bg:#07111e;--panel:#0d1c2c;--panel2:#112339;--stroke:#24374b;--muted:#8295aa;--text:#eaf5ff;--lime:#b5fa40;--teal:#6ff4c7;--blue:#62c6ff;--red:#ff6572;--gold:#ffc76e;--orchid:#bb8aff;font-synthesis:none}*{box-sizing:border-box}html{height:100%;background:var(--bg)}body{margin:0;min-height:100%;font:13px 'DM Sans',sans-serif;color:var(--text);background:radial-gradient(ellipse at 54% -35%,#193451 0%,#081321 57%,#070f1b 100%)}button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.48}input,select{accent-color:var(--lime)}.app-shell{max-width:2000px;margin:auto;padding:0 20px}.topbar{height:91px;display:flex;align-items:center;gap:28px;border-bottom:1px solid #2c4258;margin-bottom:15px}.brand{display:flex;align-items:center;gap:13px;min-width:365px}.brand-mark{width:55px;height:55px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(155deg,#ed7b98,#ee4e7c);transform:rotate(-6deg);box-shadow:0 7px 0 #8c3655,0 12px 28px #ed4b7d3c;border:2px solid #ffadc4;font-size:28px}.brand-mark>span{transform:rotate(6deg)}.brand-title{font:800 30px 'Space Grotesk',sans-serif;letter-spacing:-1.7px;line-height:1}.brand-title span{color:var(--lime)}.brand-title em{font-style:normal;font-size:13px;color:#08160d;background:var(--lime);padding:3px 6px;vertical-align:middle;margin-left:7px;border-radius:5px;letter-spacing:0}.brand-sub{font-size:9px;letter-spacing:2px;color:#8da5bb;font-weight:800;margin-top:8px}.top-metrics{display:flex;gap:11px;margin-left:auto}.top-metric{min-width:145px;display:flex;align-items:center;gap:13px;background:#101f30;border:1px solid #294158;border-radius:12px;padding:12px 14px}.top-metric strong{display:block;font:700 21px 'Space Grotesk',sans-serif;line-height:1}.top-metric small{display:block;color:#88a0b3;font-size:9px;letter-spacing:1.3px;margin-top:5px;font-weight:800}.metric-icon{color:var(--teal);font-size:27px}.metric-icon.amber{color:var(--gold)}.metric-icon.orchid{color:var(--orchid)}.connection{display:flex;align-items:center;gap:8px;white-space:nowrap;color:#aac1ce;background:#0d2030;border-radius:30px;padding:9px 12px;font-size:11px;border:1px solid #254253}.dot,.pulsing{height:7px;width:7px;border-radius:50%;background:#f9ba5e;display:inline-block;box-shadow:0 0 12px #f9ba5e}.dot.connected{background:var(--teal);box-shadow:0 0 12px #35ebac}.dot.offline{background:var(--red);box-shadow:0 0 12px #ff6572}.main-grid{display:grid;grid-template-columns:minmax(265px,290px) minmax(500px,1fr) minmax(275px,309px);gap:13px;align-items:stretch}.panel{background:linear-gradient(160deg,#112439,#0b1a2b 75%);border:1px solid #2c455c;border-radius:16px;box-shadow:0 12px 40px #00000017}.controls-panel,.analytics-panel{padding:18px 16px;display:flex;flex-direction:column}.panel-title{display:flex;align-items:center;gap:10px;padding-bottom:16px;border-bottom:1px solid #2a4153;font-size:12px;font-weight:800;letter-spacing:.65px}.panel-title small{display:block;font-size:10px;letter-spacing:0;color:#8199ac;font-weight:500;margin-top:5px}.heading-icon{display:grid;place-items:center;width:35px;height:35px;border-radius:10px;color:#baf96a;font-size:22px;background:#aef64a18}.heading-icon.sky{color:var(--blue);background:#62c6ff16}.control-section{padding:15px 0;border-bottom:1px solid #22384b}.control-section h3{margin:0 0 11px;color:#bfd1dc;font-size:10px;font-weight:800;letter-spacing:1.1px;display:flex;align-items:center;gap:9px}.control-section h3 span{color:var(--lime);background:#b9f74a14;padding:4px 5px;border-radius:4px}.pick{display:flex;align-items:center;gap:9px;position:relative;padding:8px 9px;border-radius:9px;border:1px solid transparent;cursor:pointer;min-height:48px;margin:3px 0;color:#dfe9f2}.pick input,.timing input{position:absolute;opacity:0;pointer-events:none}.pick:has(input:checked){border-color:#a7f64d6a;background:linear-gradient(95deg,#9ce64926,#9ce64908)}.pick-icon{width:30px;height:30px;flex-shrink:0;display:grid;place-items:center;background:#ff65721b;color:#ff7985;border-radius:9px;font-size:16px;font-weight:800}.pick-icon.indirect{background:#62c6ff15;color:#73d6ff}.pick-icon.vector{background:#b38aff18;color:#cb9eff}.pick-icon.all{background:#ffe78316;color:#ffe19a}.pick>span:nth-of-type(2){font-weight:800;font-size:12px}.pick>span:nth-of-type(2) small{display:block;color:#91a5b4;font-weight:500;font-size:10px;margin-top:3px}.pick b{width:13px;height:13px;border:1.8px solid #607990;border-radius:50%;margin-left:auto}.pick:has(input:checked) b{border-color:var(--lime);background:var(--lime);box-shadow:inset 0 0 0 3px #25431d}.pick.exploratory{opacity:.76}.timing{position:relative;display:flex;align-items:center;gap:11px;min-height:44px;padding:7px 9px;border-radius:8px;margin:3px 0;cursor:pointer;border:1px solid transparent}.timing:has(input:checked){background:#a4ec4c20;border-color:#a4ec4c4f}.radio-circle{width:16px;height:16px;flex-shrink:0;border:2px solid #718ba1;border-radius:50%}.timing:has(input:checked) .radio-circle{border-color:var(--lime);box-shadow:inset 0 0 0 3px #1b331c;background:var(--lime)}.timing strong{display:block;font-size:11px}.timing small{display:block;color:#86a0b3;font-size:9px;margin-top:4px}.timing i{margin-left:auto;font-size:9px;color:var(--lime);font-style:normal;white-space:nowrap;font-weight:800}.range-field{margin:15px 0}.range-field>div{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}.range-field label{font-size:11px;color:#bcccd7;font-weight:600}.range-field output{font:700 11px 'Space Grotesk';color:var(--lime);background:#baf64a12;border-radius:6px;padding:4px 8px}.range-field input{width:100%;height:5px;display:block;accent-color:var(--lime)}.control-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.control-pair label{color:#98afc0;font-size:10px;font-weight:700}.control-pair input,.control-pair select{width:100%;display:block;margin-top:8px;background:#081725;color:#e4f7ff;border:1px solid #3b5568;border-radius:8px;height:34px;padding:5px 8px}.control-actions{display:grid;grid-template-columns:1fr;gap:8px;padding-top:14px}.btn{border:1px solid #354e63;background:#132a40;color:#dbedf9;border-radius:9px;padding:11px 13px;font-weight:800;font-size:11px;transition:filter .15s,transform .15s;white-space:nowrap}.btn:hover:not(:disabled){filter:brightness(1.14);transform:translateY(-1px)}.btn-primary{border-color:#affb4a;background:linear-gradient(180deg,#c3fc55,#95de23);color:#16340c;box-shadow:inset 0 1px #ffffff75,0 2px 12px #9ced2830}.btn-secondary{background:#15293e}.mini-note{color:#688398;line-height:1.55;font-size:10px;margin:12px 0 0}.world-column{min-width:0}.world-panel{height: min(740px,calc(100vh - 240px));min-height:575px;display:flex;flex-direction:column;overflow:hidden;border:1px solid #31526e;border-radius:16px;background:#102c31;box-shadow:0 20px 55px #00000026}.world-toolbar{height:68px;background:#0b2033;flex-shrink:0;border-bottom:1px solid #304c62;display:flex;align-items:center;justify-content:space-between;padding:10px 14px;gap:10px}.date-chip{display:flex;flex-direction:column;gap:4px}.eyebrow{font-size:9px;color:#84a5b8;letter-spacing:1.6px;font-weight:800}.date-chip>div{display:flex;align-items:center;gap:12px}.date-chip strong{font:800 18px 'Space Grotesk',sans-serif;white-space:nowrap}.date-chip strong em{color:#6d91a9;font-style:normal;font-size:13px}.clock-sep{height:20px;width:1px;background:#2d4d65}.activity-tag{display:inline-block;font-size:11px;font-weight:700;background:#eeb85921;color:#ffd383;border-radius:6px;padding:6px 8px;white-space:nowrap}.playback{display:flex;align-items:center;gap:8px}.icon-button{display:grid;place-items:center;border:1px solid #385772;background:#152e43;width:36px;height:36px;border-radius:9px;font-size:17px;color:#d4e9f1}.primary-round{background:#b2f34d;color:#1c390b;font-size:18px;border-color:#ceff8a}.speed-select{display:flex;gap:2px;background:#071725;border:1px solid #31506a;border-radius:9px;padding:3px}.speed-select button{border:0;border-radius:6px;background:transparent;color:#88a4b8;padding:6px 7px;font-size:11px;font-weight:800}.speed-select button.active{background:var(--lime);color:#183311}.viewport{position:relative;flex:1;overflow:hidden;background:linear-gradient(180deg,#8ad3da 0%,#9edb8e 55%,#87b959 100%);min-height:0;cursor:grab}.viewport:active{cursor:grabbing}.viewport canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.world-scrim{position:absolute;left:0;right:0;height:95px;pointer-events:none}.world-scrim.top{top:0;background:linear-gradient(#0b2d3966,transparent)}.world-scrim.bottom{bottom:0;background:linear-gradient(transparent,#07232e8f)}.floating-mode{position:absolute;right:15px;top:15px;display:flex;align-items:center;gap:7px;background:#0a2931e0;border:1px solid #9ee9d24a;border-radius:99px;color:#d9fff6;padding:8px 11px;font-size:10px;font-weight:800;box-shadow:0 2px 13px #0003}.pulsing{background:#76f4bd;box-shadow:0 0 9px #76f4bd;animation:pulse 1.8s infinite}@keyframes pulse{50%{opacity:.35}}.world-legend{display:flex;gap:12px;flex-wrap:wrap;position:absolute;top:16px;left:14px;max-width:65%;align-items:center;background:#092735d7;color:#f0fafb;border:1px solid #b2f0d54f;border-radius:9px;padding:8px 11px;font-size:10px;font-weight:700}.world-legend span{display:flex;align-items:center;gap:5px;white-space:nowrap}.world-legend i,.chart-legend i{display:inline-block;width:9px;height:9px;border-radius:3px}.state-s{background:#70e58f}.state-e{background:#ffd35d}.state-i{background:#fb6264}.state-d{background:#83909b}.state-v{background:#62baf2}.world-prompt{position:absolute;bottom:15px;left:14px;padding:13px 15px;background:#0d2735e8;backdrop-filter:blur(6px);border:1px solid #aadac64c;border-radius:10px;min-width:230px;max-width:70%;box-shadow:0 4px 20px #0027272b}.prompt-kicker{font-size:9px;letter-spacing:1.5px;color:#a7e6d4;font-weight:800;margin-bottom:5px}.world-prompt strong{font:700 16px 'Space Grotesk',sans-serif}.world-prompt p{margin:5px 0 0;font-size:10px;color:#b1c9cf}.camera-button{position:absolute;bottom:17px;right:14px;border:1px solid #b4e8d172;background:#0d3036dc;color:#eaffec;padding:10px 12px;border-radius:9px;font-weight:800;font-size:12px}.camera-button span{font-size:10px}.world-bottom{min-height:57px;flex-shrink:0;background:#0e2535;display:flex;align-items:center;gap:24px;padding:10px 17px;border-top:1px solid #264556}.transmission-indicator,.intervention-indicator{display:flex;align-items:center;gap:9px}.transmission-indicator>span{height:32px;width:32px;display:grid;place-items:center;font-size:17px;border-radius:9px;background:#ff6d7324;color:#ff8086}.intervention-indicator>i{height:9px;width:9px;background:#ffc76e;border-radius:50%;box-shadow:0 0 7px #ffc76e}.world-bottom small{display:block;font-size:8px;letter-spacing:1.3px;color:#7898a8;font-weight:800}.world-bottom strong{display:block;font-size:11px;margin-top:3px}.scene-key{display:flex;align-items:center;gap:6px;margin-left:auto;font-size:9px;color:#8eabb8}.red-beam,.blue-beam,.purple-beam{display:inline-block;width:14px;border-top:2px solid #ff6572;margin-left:5px}.blue-beam{border-color:#6bd1ff;border-top-style:dashed}.purple-beam{border-color:#c6a0ff;border-top-style:dotted}.story-strip{display:flex;gap:12px;padding:13px 15px;color:#bbd5df}.story-icon{font-size:25px;color:var(--lime);padding-top:2px}.story-strip strong{font-size:12px;color:#e1f5f7}.story-strip p{margin:4px 0 0;color:#819eb2;font-size:10px;line-height:1.5}.analytics-panel{min-width:0}.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:15px 0}.stat-card{min-width:0;background:linear-gradient(120deg,#16344b,#14283c);border:1px solid #385168;border-radius:10px;padding:13px 10px;display:flex;justify-content:space-between;align-items:flex-start;gap:4px}.stat-card:nth-child(2){background:linear-gradient(120deg,#362635,#202b3c)}.stat-card span:not(.stat-symbol){display:block;color:#97b3c4;letter-spacing:.8px;font-size:8px;font-weight:800;white-space:nowrap}.stat-card strong{font:800 27px 'Space Grotesk',sans-serif;display:block;margin-top:8px}.stat-symbol{font-size:23px}.stat-symbol.teal{color:var(--teal)}.stat-symbol.red{color:var(--red)}.stat-symbol.gold{color:var(--gold)}.stat-symbol.gray{color:#b5c8d6}.side-card{border:1px solid #294359;border-radius:10px;background:#091d2e;margin-bottom:11px;padding:12px 11px}.side-card-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.side-card-title strong{font-size:11px;color:#d4edf7}.side-card-title>span{font-size:8px;color:#6c91ac;letter-spacing:1px;font-weight:800}.curve canvas{width:100%;display:block;height:160px}.chart-legend{display:flex;justify-content:center;gap:13px;font-size:10px;color:#bdced7}.chart-legend span{display:flex;align-items:center;gap:5px}.route-row{padding-top:7px}.route-row>div:first-child{display:flex;justify-content:space-between;align-items:center;color:#bdd6e2;font-size:10px}.route-row>div:first-child span{display:flex;align-items:center;gap:6px}.route-row strong{font:700 11px 'Space Grotesk'}.route-dot{display:inline-block;width:8px;height:8px;border-radius:3px}.route-dot.red,.progress .red{background:#fb7478}.route-dot.blue,.progress .blue{background:#5cc8f9}.route-dot.purple,.progress .purple{background:#bd88f4}.progress{height:5px;border-radius:10px;background:#19354b;margin-top:6px;overflow:hidden}.progress i{display:block;height:100%;width:0;border-radius:10px;transition:width .3s}.event-log{flex:1;min-height:120px}.event-log #events{max-height:170px;overflow-y:auto}.event-item{display:flex;gap:8px;padding:8px 0;border-bottom:1px solid #1b3449;line-height:1.25}.event-item>i{width:4px;border-radius:4px;background:var(--red);flex-shrink:0}.event-item.indirect>i{background:var(--blue)}.event-item.vector>i{background:var(--orchid)}.event-item span{color:#8eafc0;font-size:9px;display:block}.event-item strong{color:#d8e8ef;font-weight:600;font-size:10px}.empty-events{font-size:10px;color:#698ba1;padding:14px 0}.experiment-panel{margin:14px 0 0;padding:20px 19px}.lab-top,.lab-heading,.lab-actions{display:flex;align-items:center;gap:14px}.lab-top{justify-content:space-between;margin-bottom:16px;flex-wrap:wrap}.lab-heading{gap:13px}.lab-symbol{width:42px;height:42px;border-radius:12px;background:#c7f95818;color:var(--lime);display:grid;place-items:center;font-size:25px}.lab-title{font:800 19px 'Space Grotesk',sans-serif;letter-spacing:-.3px}.lab-badge{font:800 10px 'DM Sans',sans-serif;letter-spacing:1px;background:#c2f8511f;color:var(--lime);border:1px solid #a6ef4e5a;padding:5px 7px;vertical-align:middle;border-radius:6px;margin-left:7px}.lab-heading p{margin:6px 0 0;font-size:10px;color:#89a7bc}.lab-actions{gap:8px;flex-wrap:wrap}.lab-actions select{min-height:37px;border:1px solid #3b536c;background:#0b1d2d;color:#cfe1ef;border-radius:8px;padding:6px 10px;font-size:11px}.lab-actions .btn{min-height:37px;padding:8px 12px}.lab-content{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(230px,1fr);gap:17px}.table-holder{overflow:auto;border-radius:10px;border:1px solid #29445a}#labTable{width:100%;border-collapse:collapse;font-size:11px;min-width:540px}#labTable thead{background:#112a3d}#labTable th,#labTable td{padding:15px 14px;border-bottom:1px solid #273d50;text-align:center}#labTable thead th{color:#91b1c1;font-weight:800;letter-spacing:.8px;font-size:9px}#labTable thead th:first-child,#labTable tbody th{text-align:left}#labTable tbody th{font-weight:700;font-size:12px}#labTable tbody tr:nth-child(odd){background:#162b3d5c}#labTable tbody tr:last-child td,#labTable tbody tr:last-child th{border:0}#labTable tbody td{color:#c9dee9;font:700 12px 'Space Grotesk'}#labTable tbody td b{font-weight:800;color:#e3f9ff}.path-pill{display:inline-grid;place-items:center;width:23px;height:23px;border-radius:7px;margin-right:8px}.path-pill.red{color:#fa818b;background:#ff67731a}.path-pill.blue{color:#65d2ff;background:#65d2ff1a}.path-pill.purple{color:#d8a4fb;background:#b38aff21}.lab-summary{border:1px solid #344a5f;background:#10263a;border-radius:11px;padding:16px;display:flex;flex-direction:column;justify-content:center}.summary-label{font-size:9px;letter-spacing:1.5px;color:#a6e5bd;font-weight:800}.lab-summary>strong{font:700 18px 'Space Grotesk';margin-top:8px}.lab-summary p{font-size:11px;line-height:1.5;color:#89a7ba;margin:7px 0 14px}.progress-track{height:8px;background:#1b3a4b;border-radius:15px;overflow:hidden}.progress-track div{width:0;height:100%;background:linear-gradient(90deg,#85d6a2,var(--lime));transition:width .4s}.lab-facts{display:flex;justify-content:space-between;gap:7px;padding-top:15px}.lab-facts span{font:800 18px 'Space Grotesk';color:var(--lime);text-align:center}.lab-facts small{display:block;font:800 8px 'DM Sans';color:#8da6b9;white-space:nowrap;letter-spacing:.5px;margin-top:5px}.lab-footer{border-top:1px solid #243f53;margin-top:15px;padding-top:12px;color:#7797ab;font-size:10px;display:flex;gap:15px;justify-content:space-between;line-height:1.55}.lab-footer span:last-child{white-space:nowrap;color:#aacfad}.site-footer{display:flex;justify-content:space-between;gap:8px;padding:15px 4px 20px;color:#66839b;font-size:9px;letter-spacing:.3px}
+@media (max-width:1350px){.app-shell{padding:0 12px}.brand{min-width:310px}.top-metric{min-width:110px;padding:10px}.main-grid{grid-template-columns:minmax(235px,260px) minmax(420px,1fr) minmax(245px,275px);gap:9px}.controls-panel,.analytics-panel{padding:14px 11px}.scene-key{display:none}.world-legend{gap:7px}.date-chip strong{font-size:15px}.top-metrics{gap:6px}}
+@media (max-width:1080px){.main-grid{grid-template-columns:minmax(255px,32%) 1fr}.analytics-panel{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px}.analytics-panel>.panel-title{grid-column:1/-1}.stats-grid{padding:0}.analytics-panel .side-card{margin:0}.analytics-panel .event-log{grid-column:1/-1}.world-panel{height:650px}.top-metrics .top-metric:last-child{display:none}.lab-content{grid-template-columns:1fr}.lab-summary{min-height:145px}}
+@media (max-width:750px){.topbar{height:auto;min-height:78px;flex-wrap:wrap;gap:8px;padding:12px 0}.brand{min-width:0;margin-right:auto}.brand-title{font-size:23px}.brand-sub{font-size:7px}.brand-mark{height:44px;width:44px;font-size:22px}.top-metrics{order:3;width:100%;justify-content:space-between}.top-metric{flex:1}.connection{margin-left:auto}.main-grid{display:flex;flex-direction:column}.world-column{order:1}.controls-panel{order:2}.analytics-panel{order:3;display:flex}.world-panel{height:590px;min-height:450px}.world-toolbar{height:auto;min-height:70px;flex-wrap:wrap}.world-bottom{gap:10px}.world-legend{top:14px;max-width:90%;font-size:9px}.floating-mode{top:55px;right:12px}.story-strip{padding:12px}.lab-content{display:flex;flex-direction:column}.site-footer{flex-wrap:wrap}.lab-title{font-size:16px}}
+.viewport>canvas.scene-canvas{z-index:1}.world-scrim,.floating-mode,.world-legend,.world-prompt,.camera-button{z-index:2}
+
+</style>
+<script type="importmap">{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+  }
+}</script>
+</head>
+<body>
+<div class="app-shell">
+<header class="topbar">
+  <div class="brand"><span class="brand-mark"><span>🐷</span></span><div><div class="brand-title">BRICK<span>BARN</span> <em>3D</em></div><div class="brand-sub">AFRICAN SWINE FEVER · TRANSMISSION LAB</div></div></div>
+  <div class="top-metrics"><div class="top-metric"><div class="metric-icon">◈</div><div><strong>3</strong><small>PATHWAYS</small></div></div><div class="top-metric"><div class="metric-icon amber">▣</div><div><strong>3</strong><small>TIMINGS</small></div></div><div class="top-metric"><div class="metric-icon orchid">↻</div><div><strong>270</strong><small>EXPERIMENT RUNS</small></div></div></div>
+  <div class="connection"><i id="apiDot" class="dot"></i><span id="apiStatus">Connecting…</span></div>
+</header>
+<section class="main-grid">
+ <aside class="panel controls-panel">
+   <div class="panel-title"><span class="heading-icon">☷</span><div>EXPERIMENT CONTROLS <small>Design an outbreak scenario</small></div></div>
+   <section class="control-section"><h3><span>01</span> TRANSMISSION PATHWAY</h3>
+     <label class="pick"><input type="radio" name="pathway" value="direct" checked><span class="pick-icon direct">⟷</span><span>Direct contact<small>Pig-to-pig contact</small></span><b></b></label>
+     <label class="pick"><input type="radio" name="pathway" value="indirect"><span class="pick-icon indirect">◉</span><span>Indirect exposure<small>Contaminated environment</small></span><b></b></label>
+     <label class="pick"><input type="radio" name="pathway" value="vector"><span class="pick-icon vector">✣</span><span>Vector-borne<small>Hypothetical soft-tick vector</small></span><b></b></label>
+     <label class="pick exploratory"><input type="radio" name="pathway" value="all"><span class="pick-icon all">✦</span><span>Mixed pathways<small>Explore only · outside 3×3</small></span><b></b></label>
+   </section>
+   <section class="control-section"><h3><span>02</span> INTERVENTION TIMING</h3>
+      <label class="timing"><input type="radio" name="timing" value="none"><span class="radio-circle"></span><div><strong>No intervention</strong><small>Observe the uncontrolled scenario</small></div></label>
+      <label class="timing"><input type="radio" name="timing" value="early" checked><span class="radio-circle"></span><div><strong>Early intervention</strong><small>Controls activate on Day 3</small></div><i>DAY 03</i></label>
+      <label class="timing"><input type="radio" name="timing" value="late"><span class="radio-circle"></span><div><strong>Late intervention</strong><small>Controls activate on Day 15</small></div><i>DAY 15</i></label>
+   </section>
+   <section class="control-section"><h3><span>03</span> FARM SETUP</h3>
+      <div class="range-field"><div><label for="population">Population</label><output id="populationValue">120 pigs</output></div><input id="population" type="range" min="20" max="240" value="120" step="10"></div>
+      <div class="range-field"><div><label for="pens">Number of pens</label><output id="pensValue">10 pens</output></div><input id="pens" type="range" min="2" max="18" value="10"></div>
+      <div class="range-field"><div><label for="initial">Initially infectious</label><output id="initialValue">2 pigs</output></div><input id="initial" type="range" min="1" max="10" value="2"></div>
+      <div class="control-pair"><label for="days">Simulation duration<select id="days"><option>30</option><option selected>60</option><option>90</option><option>120</option></select></label><label for="seed">Random seed<input id="seed" type="number" value="42" min="0" max="100000000"></label></div>
+   </section>
+   <div class="control-actions"><button id="resetBtn" class="btn btn-secondary">↺ Reset scenario</button><button id="playSideBtn" class="btn btn-primary">▶ Start simulation</button></div>
+   <p class="mini-note">The 3×3 experiment uses one active pathway per condition, with the same seeds across intervention timings. Defaults: 120 pigs, 2 initially infectious, 60 days.</p>
+ </aside>
+ <main class="world-column">
+   <div class="world-panel">
+     <div class="world-toolbar"><div class="date-chip"><span class="eyebrow">SIMULATION CLOCK</span><div><strong id="dayLabel">DAY 01 <em>/ 60</em></strong><span class="clock-sep"></span><strong id="hourLabel">00:00</strong><span id="activityLabel" class="activity-tag">🌙 Resting</span></div></div><div class="playback"><button class="icon-button" id="stepBtn" title="Advance 4 simulated hours">⏭</button><button class="icon-button primary-round" id="playBtn" title="Play or pause">▶</button><div class="speed-select"><button data-speed="1" class="active">1×</button><button data-speed="2">2×</button><button data-speed="4">4×</button></div></div></div>
+     <div class="viewport" id="viewport"><canvas id="fallbackCanvas"></canvas><div class="world-scrim top"></div><div class="world-scrim bottom"></div>
+       <div class="floating-mode"><span class="pulsing"></span><span id="sceneMode">Loading 3D world…</span></div>
+       <div class="world-legend"><span><i class="state-s"></i>Healthy</span><span><i class="state-e"></i>Exposed</span><span><i class="state-i"></i>Infectious</span><span><i class="state-d"></i>Dead</span><span><i class="state-v"></i>Survivor</span></div>
+       <div class="world-prompt" id="worldPrompt"><div class="prompt-kicker">INTERACTIVE FARM</div><strong id="selectedTitle">10 fenced pig pens</strong><p id="selectedDetails">Click a pen to inspect it · drag to rotate · scroll to zoom</p></div>
+       <button id="cameraBtn" class="camera-button" title="Reset 3D camera">⌖ <span>Reset view</span></button>
+     </div>
+     <div class="world-bottom"><div class="transmission-indicator"><span id="pathIcon">⟷</span><div><small>ACTIVE TRANSMISSION</small><strong id="pathLabel">Direct contact</strong></div></div><div class="intervention-indicator"><i id="interventionDot"></i><div><small>BIOSECURITY STATUS</small><strong id="interventionLabel">Scheduled: Day 3</strong></div></div><div class="scene-key"><span class="red-beam"></span> Direct <span class="blue-beam"></span> Indirect <span class="purple-beam"></span> Vector</div></div>
+   </div>
+   <div class="story-strip"><div class="story-icon">✦</div><div><strong>A farm day comes to life.</strong><p>Watch individual pigs, feeding stations, worker rounds, and deliveries. The camera scene visualizes a four-hour-step stochastic model; character movements are illustrative, not measured animal behavior.</p></div></div>
+ </main>
+ <aside class="panel analytics-panel">
+    <div class="panel-title"><span class="heading-icon sky">▦</span><div>LIVE FARM ANALYTICS <small>Updates after every simulated step</small></div></div>
+    <div class="stats-grid">
+      <div class="stat-card"><div><span>POPULATION</span><strong id="statPopulation">120</strong></div><span class="stat-symbol teal">♙</span></div>
+      <div class="stat-card"><div><span>EVER INFECTED</span><strong id="statInfected">2</strong></div><span class="stat-symbol red">✳</span></div>
+      <div class="stat-card"><div><span>PEAK INFECTIOUS</span><strong id="statPeak">2</strong></div><span class="stat-symbol gold">⌁</span></div>
+      <div class="stat-card"><div><span>DEATHS (ASF)</span><strong id="statDeaths">0</strong></div><span class="stat-symbol gray">✚</span></div>
+    </div>
+    <section class="side-card curve"><div class="side-card-title"><strong>◷ &nbsp; Epidemic curve</strong><span>POPULATION</span></div><canvas id="chartCanvas" height="164"></canvas><div class="chart-legend"><span><i class="state-s"></i> S</span><span><i class="state-e"></i> E</span><span><i class="state-i"></i> I</span><span><i class="state-d"></i> D</span><span><i class="state-v"></i> V</span></div></section>
+    <section class="side-card infection-route"><div class="side-card-title"><strong>▤ &nbsp; Infections by pathway</strong><span>NEW CASES</span></div><div class="route-row"><div><span><i class="route-dot red"></i>Direct contact</span><strong id="routeDirect">0</strong></div><div class="progress"><i id="barDirect" class="red"></i></div></div><div class="route-row"><div><span><i class="route-dot blue"></i>Indirect exposure</span><strong id="routeIndirect">0</strong></div><div class="progress"><i id="barIndirect" class="blue"></i></div></div><div class="route-row"><div><span><i class="route-dot purple"></i>Vector-borne</span><strong id="routeVector">0</strong></div><div class="progress"><i id="barVector" class="purple"></i></div></div></section>
+    <section class="side-card event-log"><div class="side-card-title"><strong>≡ &nbsp; Recent events</strong><span>LIVE FEED</span></div><div id="events"><div class="empty-events">Events will appear as the outbreak progresses.</div></div></section>
+ </aside>
+</section>
+<section class="panel experiment-panel">
+ <div class="lab-top"><div class="lab-heading"><div class="lab-symbol">⚗</div><div><div class="lab-title">THE 3 × 3 EXPERIMENT LAB <span class="lab-badge">270 RUNS</span></div><p>Three transmission pathways × three intervention timings × 30 independent repetitions. All results are computed by Python, never pre-filled.</p></div></div><div class="lab-actions"><select id="labMetric"><option value="total_infections">Total infections · mean ± SD</option><option value="deaths">ASF deaths · mean ± SD</option><option value="peak_infectious">Peak infectious · mean ± SD</option><option value="duration">Outbreak duration · mean ± SD</option><option value="susceptible">Final susceptible · mean ± SD</option><option value="peak_day">Peak infection day · mean ± SD</option></select><button id="experimentBtn" class="btn btn-primary">▶ Run 270 trials</button><button id="csvBtn" class="btn btn-secondary" disabled>↓ Export CSV</button></div></div>
+ <div class="lab-content"><div class="table-holder"><table id="labTable"><thead><tr><th>TRANSMISSION PATHWAY</th><th>NO INTERVENTION</th><th>EARLY · DAY 3</th><th>LATE · DAY 15</th></tr></thead><tbody><tr data-pathway="direct"><th><span class="path-pill red">⟷</span> Direct contact</th><td>—</td><td>—</td><td>—</td></tr><tr data-pathway="indirect"><th><span class="path-pill blue">◉</span> Indirect exposure</th><td>—</td><td>—</td><td>—</td></tr><tr data-pathway="vector"><th><span class="path-pill purple">✣</span> Vector-borne*</th><td>—</td><td>—</td><td>—</td></tr></tbody></table></div><div class="lab-summary"><div class="summary-label">EXPERIMENT STATUS</div><strong id="labProgressTitle">Ready to compare</strong><p id="labProgressDesc">Run the full 3 × 3 design to calculate results from your selected parameters.</p><div class="progress-track"><div id="labProgress"></div></div><div class="lab-facts"><span>9 <small>CONDITIONS</small></span><span>30 <small>RUNS EACH</small></span><span>270 <small>TOTAL RUNS</small></span></div></div></div>
+ <div class="lab-footer"><span>ⓘ &nbsp;Illustrative educational model, not field-calibrated. Intervention effects are reductions in modeled exposure hazard; no automatic culling. *Biological vector mode assumes competent vectors present and is hypothetical for the Philippines.</span><span id="labFooterStatus">Awaiting experiment</span></div>
+</section>
+<footer class="site-footer"><span>BRICKBARN 3D · PHASE 1 PROTOTYPE</span><span>Three.js visual layer + FastAPI Python model · Research comparison ≠ outbreak prediction</span><span>Camera: drag • wheel • select</span></footer>
+</div>
+<script>
+/* UI and API bridge. The CSS/canvas preview remains usable when the Three.js CDN is offline. */
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const defaults = {population:120,pens:10,initially_infectious:2,days:60,pathway:'direct',timing:'early',seed:42,
+  direct_beta:1.55,indirect_beta:1.55,vector_beta:1.65,
+  direct_effectiveness:.78,indirect_effectiveness:.84,vector_effectiveness:.84};
+let sessionId=null, snapshot=null, backendOK=false, running=false, busy=false, dirty=false, speed=1, timer=null, experimentData=null;
+const initials = {direct:['⟷','Direct contact'],indirect:['◉','Indirect exposure'],vector:['✣','Vector-borne'],all:['✦','Mixed pathways']};
+const stateColors={S:'#83e998',E:'#ffcf5d',I:'#fb6c73',D:'#9b9fa5',R:'#c699ee',V:'#6fbeec'};
+function settings(){return {...defaults,population:+$('#population').value,pens:+$('#pens').value,initially_infectious:+$('#initial').value,days:+$('#days').value,
+  seed:parseInt($('#seed').value,10)||0,pathway:($('input[name="pathway"]:checked')||{}).value||'direct',timing:($('input[name="timing"]:checked')||{}).value||'early'};}
+function setText(selector, text){const el=$(selector);if(el)el.textContent=text;}
+async function api(path, payload){const resp=await fetch(path,{method:payload===undefined?'GET':'POST',headers:{'Content-Type':'application/json'},body:payload===undefined?undefined:JSON.stringify(payload)});
+ if(!resp.ok){let err=await resp.text();throw new Error(err.slice(0,260));}return resp.json();}
+function setConnection(connected){backendOK=connected;$('#apiDot').className='dot '+(connected?'connected':'offline');setText('#apiStatus',connected?'Python API connected':'API offline · view only');}
+function markDirty(){dirty=true;$('#resetBtn').textContent='↺ Apply & restart';updateScenarioBadges();}
+function updateLabels(){setText('#populationValue',$('#population').value+' pigs');setText('#pensValue',$('#pens').value+' pens');setText('#initialValue',$('#initial').value+' pigs');}
+function updateScenarioBadges(){const cfg=settings();setText('#pathIcon',initials[cfg.pathway][0]);setText('#pathLabel',initials[cfg.pathway][1]);
+ const active=snapshot?.intervention_active&&!dirty;
+ setText('#interventionLabel',cfg.timing==='none'?'Not scheduled':active?'Active · exposure reduced':'Scheduled: Day '+(cfg.timing==='early'?'3':'15'));
+ $('#interventionDot').style.background=active?'#7df0ae':'#ffc76e';
+}
+function makePreview(){const cfg=settings(),pigs=[];for(let i=0;i<cfg.population;i++)pigs.push({id:i+1,pen:Math.min(cfg.pens,Math.floor(i*cfg.pens/cfg.population)+1),state:i<cfg.initially_infectious?'I':'S'});
+ return {step:0,day:1,hour:0,situation:'Resting',finished:false,intervention_active:false,counts:{S:cfg.population-cfg.initially_infectious,E:0,I:cfg.initially_infectious,D:0,R:0,V:0},infections:cfg.initially_infectious,
+ peak_infectious:cfg.initially_infectious,deaths:0,pigs,pen_info:Array.from({length:cfg.pens},(_,i)=>({pen:i+1,count:pigs.filter(p=>p.pen===i+1).length,infectious:pigs.filter(p=>p.pen===i+1&&p.state==='I').length,exposed:0,env:0,vectors:0})),
+ routes:{direct:0,indirect:0,vector:0},events:[],history:[{day:1,step:0,S:cfg.population-cfg.initially_infectious,E:0,I:cfg.initially_infectious,D:0,R:0,V:0}]};}
+async function restart(){pause();sessionId=null;const cfg=settings();snapshot=makePreview();dirty=false;$('#resetBtn').textContent='↺ Reset scenario';updateUI();
+ try{const response=await api('/api/session',cfg);sessionId=response.session_id;setConnection(true);snapshot=response.data;updateUI();}catch(e){setConnection(false);notify('3D preview available. To run the Python model, start the FastAPI server.');}}
+async function step(){if(busy)return;if(dirty)await restart();if(!sessionId){notify('Start FastAPI to run the simulation. See README.md in the project.');pause();return;}
+ if(snapshot?.finished){pause();return;}busy=true;try{const res=await api('/api/session/'+sessionId+'/step?steps=1',{});snapshot=res.data;updateUI();if(snapshot.finished)pause();}
+ catch(e){pause();setConnection(false);notify('Connection lost: '+e.message);}finally{busy=false;}}
+function pause(){running=false;clearInterval(timer);timer=null;setText('#playBtn','▶');setText('#playSideBtn','▶ Start simulation');}
+async function toggle(){if(running){pause();return;}if(dirty||!sessionId)await restart();if(!sessionId)return;running=true;setText('#playBtn','Ⅱ');setText('#playSideBtn','Ⅱ Pause simulation');
+ timer=setInterval(step,Math.max(150,1200/speed));}
+function notify(msg){setText('#sceneMode',msg);setTimeout(()=>{setText('#sceneMode',window.ASFThree?'Real 3D · drag to orbit':'Visual preview · Three.js needs internet');},4500);}
+function updateUI(){if(!snapshot)return;const cfg=settings(),s=snapshot;
+ setText('#dayLabel','DAY '+String(s.day).padStart(2,'0')+' / '+cfg.days);
+ setText('#hourLabel',String(s.hour).padStart(2,'0')+':00');
+ const symbols={'Resting':'🌙','Feeding time':'🌽','Worker rounds':'🧰','Drinking':'💧','Cleaning & delivery':'🚚','Evening rest':'🌙'};
+ setText('#activityLabel',(symbols[s.situation]||'●')+' '+s.situation);
+ setText('#statPopulation',cfg.population);setText('#statInfected',s.infections);setText('#statPeak',s.peak_infectious);setText('#statDeaths',s.deaths);
+ const total=Object.values(s.routes||{}).reduce((a,b)=>a+b,0);for(const [k,id] of [['direct','Direct'],['indirect','Indirect'],['vector','Vector']]){const n=s.routes?.[k]||0;setText('#route'+id,n);$('#bar'+id).style.width=(total?100*n/total:0)+'%';}
+ const events=$('#events');if(!s.events?.length){events.innerHTML='<div class="empty-events">No new infection events yet. Start the simulation to observe them.</div>';}
+ else events.innerHTML=s.events.slice(0,7).map(e=>`<div class="event-item ${e.route}"><i></i><div><span>DAY ${String(e.day).padStart(2,'0')} · ${String(e.hour).padStart(2,'0')}:00 · PEN ${e.pen}</span><strong>Pig #${e.pig} exposed · ${e.route} · ${e.situation}</strong></div></div>`).join('');
+ drawChart();updateScenarioBadges();window.ASFThree?.update(s,cfg);
+ if(window.FarmFallback)window.FarmFallback.update(s,cfg);
+}
+function drawChart(){const canvas=$('#chartCanvas');if(!canvas||!snapshot)return;const rect=canvas.getBoundingClientRect();if(rect.width<10)return;const dpr=devicePixelRatio||1,w=rect.width,h=160;
+ canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);
+ const ml=29,mr=7,mt=10,mb=22,ww=w-ml-mr,hh=h-mt-mb;ctx.lineWidth=1;ctx.font='9px DM Sans, sans-serif';ctx.textAlign='right';ctx.fillStyle='#7396ae';
+ const ymax=settings().population;for(let k=0;k<=4;k++){let y=mt+(1-k/4)*hh;ctx.strokeStyle='#264257';ctx.beginPath();ctx.moveTo(ml,y);ctx.lineTo(w-mr,y);ctx.stroke();ctx.fillText(String(Math.round(ymax*k/4)),ml-5,y+3);}
+ for(let k=0;k<=4;k++){const x=ml+k*ww/4;ctx.strokeStyle='#1b364a';ctx.beginPath();ctx.moveTo(x,mt);ctx.lineTo(x,mt+hh);ctx.stroke();ctx.fillStyle='#7595a9';ctx.textAlign='center';ctx.fillText(String(Math.round(k*settings().days/4)),x,mt+hh+15);}
+ const history=snapshot.history||[];const lines=[['S','#7ce795'],['E','#ffd35d'],['I','#ff656f'],['D','#a3b0b9'],['V','#67c1f2']];
+ for(const [state,color] of lines){if(!history.length)continue;ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=2.2;ctx.lineJoin='round';for(let i=0;i<history.length;i++){
+ const item=history[i];const x=ml+Math.max(0,item.day-1)/Math.max(1,settings().days)*ww;const y=mt+hh-(item[state]/Math.max(1,ymax))*hh;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+ }ctx.stroke();}
+}
+function drawTable(){if(!experimentData)return;const metric=$('#labMetric').value;
+ for(const path of ['direct','indirect','vector']){const tr=document.querySelector(`tr[data-pathway="${path}"]`);if(!tr)continue;
+ for(const [i,timing] of ['none','early','late'].entries()){const row=experimentData.summary.find(r=>r.pathway===path&&r.timing===timing);tr.children[i+1].innerHTML=row?`<b>${row[metric].mean.toFixed(1)}</b> <span style="color:#769bab">± ${row[metric].sd.toFixed(1)}</span>`:'—';}}
+}
+async function runLab(){if(!backendOK){notify('Start FastAPI first to run the 270-run research experiment.');return;}
+ const btn=$('#experimentBtn');btn.disabled=true;setText('#experimentBtn','◌ Calculating…');setText('#labProgressTitle','Running in Python…');setText('#labProgressDesc','Nine conditions · 30 repetitions each. This uses the same four-hour pig-level model as the live view.');$('#labProgress').style.width='12%';
+ try{const res=await api('/api/experiment',{settings:settings(),repetitions:30});experimentData=res;$('#labProgress').style.width='100%';setText('#labProgressTitle',res.total_runs+' simulations complete');setText('#labProgressDesc','Results computed. Change the indicator above or download the full run-level CSV.');setText('#labFooterStatus','Results calculated · '+res.total_runs+' runs');$('#csvBtn').disabled=false;drawTable();}
+ catch(e){$('#labProgress').style.width='0%';setText('#labProgressTitle','Could not complete experiment');setText('#labProgressDesc',e.message.slice(0,160));}
+ finally{btn.disabled=false;setText('#experimentBtn','↻ Re-run 270 trials');}}
+function exportCSV(){if(!experimentData)return;const rows=experimentData.runs;if(!rows.length)return;const keys=Object.keys(rows[0]);const text=[keys.join(','),...rows.map(row=>keys.map(k=>JSON.stringify(row[k]??'')).join(','))].join('\r\n');const url=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='asf_3x3_270_runs.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function selectPen(pen){const pi=snapshot?.pen_info?.find(p=>p.pen===pen);if(!pi)return;setText('#selectedTitle','PEN '+String(pen).padStart(2,'0')+' · '+pi.count+' pigs');setText('#selectedDetails',`${pi.infectious} infectious · ${pi.exposed} exposed · environment ${Math.round(pi.env*100)}% (illustrative index)`);}
+window.ASFSelectPen=selectPen;
+window.addEventListener('asf-three-ready',()=>{setText('#sceneMode','Real 3D · drag to orbit');if(snapshot)window.ASFThree.update(snapshot,settings());});
+for(const id of ['population','pens','initial'])$('#'+id).addEventListener('input',()=>{updateLabels();markDirty();});
+for(const name of ['pathway','timing'])$$(`input[name="${name}"]`).forEach(input=>input.addEventListener('change',markDirty));
+for(const id of ['seed','days'])$('#'+id).addEventListener('change',markDirty);
+$('#resetBtn').addEventListener('click',restart);$('#playBtn').addEventListener('click',toggle);$('#playSideBtn').addEventListener('click',toggle);$('#stepBtn').addEventListener('click',async()=>{pause();await step();});
+$$('.speed-select button').forEach(btn=>btn.addEventListener('click',()=>{speed=+btn.dataset.speed;$$('.speed-select button').forEach(b=>b.classList.toggle('active',b===btn));if(running){clearInterval(timer);timer=setInterval(step,Math.max(150,1200/speed));}}));
+$('#cameraBtn').addEventListener('click',()=>{window.ASFThree?.resetCamera();});$('#experimentBtn').addEventListener('click',runLab);$('#csvBtn').addEventListener('click',exportCSV);$('#labMetric').addEventListener('change',drawTable);
+window.addEventListener('resize',drawChart);
+
+// Self-contained stylized fallback for file:// viewing or blocked CDNs. In the
+// running app, a genuine perspective Three.js scene overlays this canvas.
+function initFallback(){const canvas=$('#fallbackCanvas'),ctx=canvas.getContext('2d');let current=null,cfg=defaults,phase=0;
+ const scene=()=>{const r=canvas.getBoundingClientRect(),w=Math.round(r.width),h=Math.round(r.height);if(!w||!h)return;const dpr=Math.min(2,devicePixelRatio||1);canvas.width=Math.floor(w*dpr);canvas.height=Math.floor(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+  const sky=ctx.createLinearGradient(0,0,0,h);sky.addColorStop(0,'#8acdd7');sky.addColorStop(.4,'#b2d7a6');sky.addColorStop(1,'#5e9a42');ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);
+  const scale=Math.min(w/142,h/88),cx=w*.53,cy=h*.48;const proj=(x,z,y=0)=>[cx+(x-z)*scale,cy+(x+z)*scale*.50-y*scale];
+  const path=(pts,fill,stroke=null,lw=1)=>{ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.lineWidth=lw;ctx.strokeStyle=stroke;ctx.stroke();}};
+  const tile=(x,z,wd,dp,color)=>path([proj(x,z),proj(x+wd,z),proj(x+wd,z+dp),proj(x,z+dp)],color);
+  function block(x,z,w0,d0,height,top,side){const bl=proj(x,z),br=proj(x+w0,z),rr=proj(x+w0,z+d0),ll=proj(x,z+d0);const ht=-height*scale;
+   path([bl,br,[br[0],br[1]+ht],[bl[0],bl[1]+ht]],side);
+   path([br,rr,[rr[0],rr[1]+ht],[br[0],br[1]+ht]],side);
+   path([ll,rr,[rr[0],rr[1]+ht],[ll[0],ll[1]+ht]],side);
+   path([[bl[0],bl[1]+ht],[br[0],br[1]+ht],[rr[0],rr[1]+ht],[ll[0],ll[1]+ht]],top,'#ffffff30');}
+  tile(-53,-34,108,68,'#80c850');
+  for(let j=-34;j<=32;j+=4)for(let i=-53;i<=53;i+=4){const [x,y]=proj(i,j);ctx.fillStyle=(i+j)%3?'#a1e07e29':'#376d2930';ctx.fillRect(x-1,y-1,2,2);}
+  tile(-55,29,111,8,'#405766');for(let i=-54;i<55;i+=9)tile(i,33,4,.7,'#e4f5e6');
+  tile(-38,-3,77,6,'#b8c5b5');
+  const cols=Math.min(5,Math.ceil(cfg.pens/2)),rows=Math.ceil(cfg.pens/cols),pitchX=14.5,pitchZ=17.5;
+  const penCenters=[];
+  for(let p=0;p<cfg.pens;p++){const col=p%cols,row=Math.floor(p/cols);penCenters.push({x:(col-(cols-1)/2)*pitchX,z:(row-(rows-1)/2)*pitchZ});}
+  function tree(x,z,sz=1){block(x-.45,z-.45,.9,.9,2.6*sz,'#8f5837','#654321');block(x-1.6*sz,z-1.6*sz,3.2*sz,3.2*sz,2.6*sz,'#3f9d46','#277b3f');block(x-1.1*sz,z-1.1*sz,2.2*sz,2.2*sz,3.6*sz,'#57b94e','#24874a');}
+  for(let i=0;i<9;i++)tree(-45+i*10,-29,i%3===0?1:.8);
+  for(let i=0;i<10;i++)tree(-49+i*10,25,i%3===2?1:.75);
+  // Barn: white walls and bright red toy-block roof.
+  block(-51,-20,12,13,9,'#edbb9e','#c69a76');block(-52,-21,14,15,1.8,'#dc5760','#a63444');
+  block(-48,-6,4,1,4,'#5e392e','#4d2d24');block(-51,-11,1,1,3,'#a2e7ff','#78b6b9');
+  block(-51,6,10,10,3,'#d4eaf0','#9badbc');block(-51,6,10,10,1,'#e6f3f9','#a7bed2');
+  // Back row first to preserve overlaps.
+  for(let p=0;p<cfg.pens;p++){
+   const c=penCenters[p],halfX=6.35,halfZ=7.3;
+   tile(c.x-halfX,c.z-halfZ,halfX*2,halfZ*2,p%2===0?'#d58b55':'#d89b5f');
+   for(let y=-5;y<6;y+=2.5)for(let x=-5;x<6;x+=2.5){const [ax,ay]=proj(c.x+x,c.z+y);ctx.fillStyle='#f6b27d68';ctx.beginPath();ctx.arc(ax,ay,scale*.4,0,Math.PI*2);ctx.fill();}
+   block(c.x-5.3,c.z-5.4,3.1,1.4,.9,'#35b9dd','#137e99');block(c.x+2.5,c.z-5.4,2,1.4,.8,'#f6ca4b','#9e7b2f');
+   const members=(current?.pigs||[]).filter(pig=>pig.pen===p+1);
+   members.forEach((pig,j)=>{if(pig.state==='D'||pig.state==='R')return;const columns=Math.ceil(Math.sqrt(members.length*1.1));let x=(j%columns)-(columns-1)/2,z=Math.floor(j/columns)-Math.floor(members.length/columns/2);
+    const animate=Math.sin(phase*.7+j*2+p);const px=c.x+Math.max(-5,Math.min(5,x*1.35+animate*.23));const pz=c.z+Math.max(-5,Math.min(5,z*1.45+Math.cos(phase*.3+j)*.2));
+    block(px-.35,pz-.43,.8,.9,.7,stateColors[pig.state]||'#83e998','#675b4a');block(px+.22,pz-.3,.45,.5,.6,stateColors[pig.state]||'#83e998','#8d6060');});
+   // Fence posts and rails as block bricks.
+   for(let j=0;j<=4;j++){let x=c.x-halfX+j*halfX/2;block(x-.13,c.z-halfZ-.13,.25,.25,1.8,'#fafdfc','#97b4bd');block(x-.13,c.z+halfZ-.13,.25,.25,1.8,'#fafdfc','#97b4bd');}
+   for(let j=0;j<=4;j++){let z=c.z-halfZ+j*halfZ/2;block(c.x-halfX-.13,z-.13,.25,.25,1.8,'#fafdfc','#97b4bd');block(c.x+halfX-.13,z-.13,.25,.25,1.8,'#fafdfc','#97b4bd');}
+   block(c.x-halfX,c.z-halfZ,halfX*2,.17,1.05,'#ecf5f4','#a5bec7');block(c.x-halfX,c.z+halfZ,halfX*2,.17,1.05,'#ecf5f4','#a5bec7');
+   block(c.x-halfX,c.z-halfZ,.17,halfZ*2,1.05,'#ecf5f4','#a5bec7');block(c.x+halfX,c.z-halfZ,.17,halfZ*2,1.05,'#ecf5f4','#a5bec7');
+   const [tx,ty]=proj(c.x,c.z-halfZ,3.4);ctx.font='bold '+Math.max(9,11*scale/6)+'px DM Sans';let label='PEN '+String(p+1).padStart(2,'0');ctx.textAlign='center';const tw=ctx.measureText(label).width+14;ctx.fillStyle='#092330e8';ctx.fillRect(tx-tw/2,ty-15,tw,19);ctx.strokeStyle='#d1fbdf';ctx.strokeRect(tx-tw/2,ty-15,tw,19);ctx.fillStyle='#e8f6f4';ctx.fillText(label,tx,ty-2);
+  }
+  function worker(x,z){block(x-.6,z-.5,1.2,1.2,2,'#48a9ef','#286db1');block(x-.43,z-.35,.8,.7,3,'#ffd87e','#e1ad4d');block(x-.8,z-.8,1.6,1.6,.45,'#efc347','#b28f32');}
+  worker(-25+Math.sin(phase*.3)*16,1);worker(27+Math.cos(phase*.15)*6,1);
+  // Service truck
+  block(-33+Math.sin(phase*.15)*4,33,9,4,4,'#f6faff','#beced8');block(-25+Math.sin(phase*.15)*4,33,4,4,3,'#58bdde','#2d7e97');
+  ctx.fillStyle='#eaf5e5';ctx.fillRect(0,h-1,w,1);
+ };
+ let lastFrame=0;function frame(ts){requestAnimationFrame(frame);if(window.ASFThree||ts-lastFrame<85)return;lastFrame=ts;phase+=.10;scene();}requestAnimationFrame(frame);
+ window.FarmFallback={update(s,c){current=s;cfg=c;}};
+ const canvasSelector=ev=>{if(window.ASFThree)return;const w=canvas.getBoundingClientRect().width,h=canvas.getBoundingClientRect().height,scale=Math.min(w/142,h/88),cx=w*.53,cy=h*.48;const mx=ev.offsetX-cx,my=ev.offsetY-cy;
+  const x=(mx/scale+2*my/scale)/2,z=(2*my/scale-mx/scale)/2;
+  const cols=Math.min(5,Math.ceil(cfg.pens/2)),rows=Math.ceil(cfg.pens/cols),pitchX=14.5,pitchZ=17.5;
+  let best=0,dist=Infinity;for(let p=0;p<cfg.pens;p++){const pcx=((p%cols)-(cols-1)/2)*pitchX,pcz=(Math.floor(p/cols)-(rows-1)/2)*pitchZ;const d=(x-pcx)**2+(z-pcz)**2;if(d<dist){dist=d;best=p+1;}}
+  if(dist<120)selectPen(best);};
+ canvas.addEventListener('click',canvasSelector);
+}
+initFallback();updateLabels();snapshot=makePreview();updateUI();restart();
+})();
+
+</script>
+<script type="module">
+/**
+ * Three.js perspective farm. 100% procedural toy bricks; no externally downloaded 3D assets.
+ * Animation is a visual explanation of backend states, not epidemiological calculations.
+ */
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const wrap = document.getElementById('viewport');
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xb3deeb);
+scene.fog = new THREE.Fog(0xb3deeb, 115, 195);
+const renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.75));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.36;
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.domElement.classList.add('scene-canvas');
+wrap.appendChild(renderer.domElement);
+const camera=new THREE.PerspectiveCamera(39,1,.2,260);
+const cameraHome=new THREE.Vector3(73,74,98);
+camera.position.copy(cameraHome);
+const controls=new OrbitControls(camera,renderer.domElement);
+controls.target.set(-1,0,3);
+controls.enableDamping=true;controls.dampingFactor=.065;
+controls.minDistance=23;controls.maxDistance=159;
+controls.maxPolarAngle=Math.PI*.478;
+controls.minPolarAngle=.20;
+controls.update();
+scene.add(new THREE.HemisphereLight(0xf0ffff,0x779656,2.3));
+const sun=new THREE.DirectionalLight(0xfff1c9,3.2);
+sun.position.set(-36,72,27);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);
+sun.shadow.camera.left=-72;sun.shadow.camera.right=72;sun.shadow.camera.top=72;sun.shadow.camera.bottom=-72;
+sun.shadow.normalBias=.027;scene.add(sun);
+const fill=new THREE.DirectionalLight(0xb5e8ff,.7);fill.position.set(31,32,-42);scene.add(fill);
+
+const MAT={
+ grass:new THREE.MeshStandardMaterial({color:0x79c554,roughness:1}),
+ lawn:new THREE.MeshStandardMaterial({color:0x8fd562,roughness:1}),
+ grassStud:new THREE.MeshStandardMaterial({color:0x93d76b,roughness:.95}),
+ soil:new THREE.MeshStandardMaterial({color:0xd58a56,roughness:.98}),
+ soilAlt:new THREE.MeshStandardMaterial({color:0xdf9a61,roughness:1}),
+ soilStud:new THREE.MeshStandardMaterial({color:0xeab07c,roughness:.95}),
+ fence:new THREE.MeshStandardMaterial({color:0xf1f6ee,metalness:.06,roughness:.53}),
+ fenceShade:new THREE.MeshStandardMaterial({color:0xa8bfc5,roughness:.68}),
+ road:new THREE.MeshStandardMaterial({color:0x405a69,roughness:.91}),
+ paving:new THREE.MeshStandardMaterial({color:0xcbd2c7,roughness:.95}),
+ roadMark:new THREE.MeshStandardMaterial({color:0xf4e9b1,roughness:.7}),
+ redRoof:new THREE.MeshStandardMaterial({color:0xd95760,roughness:.78}),
+ barnWall:new THREE.MeshStandardMaterial({color:0xf3cb99,roughness:.86}),
+ wood:new THREE.MeshStandardMaterial({color:0x8f5840,roughness:.95}),
+ window:new THREE.MeshStandardMaterial({color:0x7dc9d7,roughness:.34,metalness:.1}),
+ blue:new THREE.MeshStandardMaterial({color:0x34b1e0,roughness:.46}),
+ water:new THREE.MeshStandardMaterial({color:0x50e0f7,roughness:.23,metalness:.16,transparent:true,opacity:.86}),
+ feed:new THREE.MeshStandardMaterial({color:0xffcf5b,roughness:.96}),
+ leaf:new THREE.MeshStandardMaterial({color:0x38a659,roughness:.97}),
+ leaf2:new THREE.MeshStandardMaterial({color:0x64b94e,roughness:.94}),
+ trunk:new THREE.MeshStandardMaterial({color:0x8e613f,roughness:1}),
+ bodyBlue:new THREE.MeshStandardMaterial({color:0x388eda,roughness:.73}),
+ yellow:new THREE.MeshStandardMaterial({color:0xffd15d,roughness:.8}),
+ dark:new THREE.MeshStandardMaterial({color:0x213544,roughness:.83}),
+ white:new THREE.MeshStandardMaterial({color:0xf4faf5,roughness:.72}),
+ pink:new THREE.MeshStandardMaterial({color:0xf69caa,roughness:.84}),
+ shadow:new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.12,depthWrite:false}),
+};
+const HEALTH={
+ S:new THREE.MeshStandardMaterial({color:0x77e48f,roughness:.82}),
+ E:new THREE.MeshStandardMaterial({color:0xffcf57,roughness:.86}),
+ I:new THREE.MeshStandardMaterial({color:0xf8616b,roughness:.8,emissive:0x5e0b11,emissiveIntensity:.17}),
+ D:new THREE.MeshStandardMaterial({color:0x8b929f,roughness:.94}),
+ R:new THREE.MeshStandardMaterial({color:0xb688e3,roughness:.9}),
+ V:new THREE.MeshStandardMaterial({color:0x6bc0ee,roughness:.77})
+};
+function box(parent,w,h,d,mat,x=0,y=0,z=0,shadow=true){const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);mesh.position.set(x,y,z);mesh.castShadow=shadow;mesh.receiveShadow=true;parent.add(mesh);return mesh;}
+function cyl(parent,rt,rb,h,mat,x=0,y=0,z=0,seg=12){const mesh=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),mat);mesh.position.set(x,y,z);mesh.castShadow=true;mesh.receiveShadow=true;parent.add(mesh);return mesh;}
+function sphere(parent,r,mat,x=0,y=0,z=0){const mesh=new THREE.Mesh(new THREE.SphereGeometry(r,10,7),mat);mesh.position.set(x,y,z);mesh.castShadow=true;parent.add(mesh);return mesh;}
+function group(parent,x=0,y=0,z=0){const g=new THREE.Group();g.position.set(x,y,z);parent.add(g);return g;}
+function textSprite(text,scale=1,fg='#f4fff7',bg='#092431'){const canvas=document.createElement('canvas');canvas.width=384;canvas.height=100;const c=canvas.getContext('2d');c.clearRect(0,0,384,100);c.fillStyle=bg;c.beginPath();c.roundRect(12,12,360,77,16);c.fill();c.strokeStyle='#c5eee3';c.lineWidth=3;c.stroke();c.fillStyle=fg;c.font='bold 36px Arial';c.textAlign='center';c.fillText(text,192,64);const tx=new THREE.CanvasTexture(canvas);tx.colorSpace=THREE.SRGBColorSpace;const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,transparent:true,depthWrite:false}));sprite.scale.set(5.2*scale,1.35*scale,1);return sprite;}
+const groundGroup=group(scene);
+box(groundGroup,128,1.6,99,MAT.grass,0,-.88,4,false);
+box(groundGroup,99,.17,68,MAT.lawn,0,-.008,0,false);
+// Studded grass plate. The instanced meshes keep draw calls low.
+const studGeo=new THREE.CylinderGeometry(.23,.23,.095,10);
+const studs=[];for(let x=-62;x<64;x+=3.5)for(let z=-45;z<53;z+=3.5)studs.push([x,z]);
+const grassStuds=new THREE.InstancedMesh(studGeo,MAT.grassStud,studs.length);
+const obj=new THREE.Object3D();studs.forEach(([x,z],i)=>{obj.position.set(x,.05,z);obj.updateMatrix();grassStuds.setMatrixAt(i,obj.matrix);});grassStuds.instanceMatrix.needsUpdate=true;grassStuds.receiveShadow=true;groundGroup.add(grassStuds);
+// Brick road, dashed centerline, and service path.
+box(scene,116,.23,10,MAT.road,0,.08,39,false);
+for(let x=-54;x<60;x+=9)box(scene,4,.04,.25,MAT.roadMark,x,.22,39,false);
+box(scene,85,.18,7.0,MAT.paving,0,.16,0,false);
+for(let x=-38;x<41;x+=6)box(scene,.12,.06,7,MAT.fenceShade,x,.25,0,false);
+
+function makeTree(x,z,scale=1){const g=group(scene,x,0,z);cyl(g,.41,.53,3.5*scale,MAT.trunk,0,1.75*scale,0,8);
+ box(g,3.7*scale,2.3*scale,3.7*scale,MAT.leaf,0,4.05*scale,0);
+ box(g,2.9*scale,1.8*scale,2.9*scale,MAT.leaf2,-.2*scale,5.55*scale,.1*scale);
+ for(const [sx,sz] of [[-.7,-.7],[.7,-.7],[-.7,.7],[.7,.7]])cyl(g,.22*scale,.22*scale,.21*scale,MAT.leaf2,sx*scale,6.57*scale,sz*scale);
+ return g;}
+for(const [x,z,s] of [[-57,-31,1.3],[-48,-37,1],[-32,-37,.8],[-17,-38,1.2],[2,-38,.85],[16,-37,1.2],[34,-36,.9],[48,-31,1.3],[-57,25,.93],[-52,32,1.1],[50,27,1],[55,10,1.2],[53,-12,1],[-60,-14,.75],[-54,48,1],[47,49,.9]])makeTree(x,z,s);
+// Mini flower beds and shrubs.
+for(let i=0;i<23;i++){const x=-38+i*3.1,z=31+(i%2)*.9;
+ sphere(scene,.38,MAT.leaf2,x,.32,z);if(i%4===0)sphere(scene,.2,MAT.feed,x,.67,z);}
+
+function barn(){const b=group(scene,-48,0,-19);
+ box(b,14,8,14,MAT.barnWall,0,4,0);
+ const shape=new THREE.Shape();shape.moveTo(-7.8,0);shape.lineTo(0,4.3);shape.lineTo(7.8,0);shape.closePath();
+ const roofGeo=new THREE.ExtrudeGeometry(shape,{depth:15,bevelEnabled:false});const roof=new THREE.Mesh(roofGeo,MAT.redRoof);roof.position.set(0,8.1,-7.5);roof.castShadow=true;roof.receiveShadow=true;b.add(roof);
+ for(let dx of [-5.2,5.2]){box(b,2.6,2.1,.18,MAT.window,dx,5,7.09);box(b,.22,2.3,.22,MAT.white,dx,5,7.2);}
+ box(b,4,5,.25,MAT.wood,0,2.5,7.1);box(b,.2,5,.27,MAT.fenceShade,0,2.5,7.3);
+ const label=textSprite('ASF FARM',1.15);label.position.set(0,11,7.8);b.add(label);
+ for(let i=0;i<6;i++)cyl(b,.24,.24,.2,MAT.redRoof,-5.5+i*2.1,12,-3.8);
+ // Grain silos behind barn.
+ for(let i=0;i<2;i++){cyl(scene,2.0,2.0,9,MAT.fenceShade,-37+i*4.5,4.5,-26,14);
+ const cap=new THREE.Mesh(new THREE.ConeGeometry(2.3,2.5,14),MAT.white);cap.position.set(-37+i*4.5,10.1,-26);cap.castShadow=true;scene.add(cap);}
+}
+barn();
+function storage(){const s=group(scene,-49,0,13);box(s,12,5,10,MAT.white,0,2.5,0);box(s,13,.7,11,MAT.blue,0,5.2,0);
+ box(s,3.9,3.8,.18,MAT.wood,0,1.9,5.13);box(s,2,2,.16,MAT.window,4.1,2.65,5.12);
+ const label=textSprite('FEED + TOOLS',.93);label.position.set(0,7,5.4);s.add(label);
+ for(let i=0;i<5;i++){box(s,1.55,1.3,1.35,MAT.feed,-4+i*2.0,.7,8.2);cyl(s,.22,.22,.19,MAT.feed,-4+i*2,1.45,8.2);}
+}
+storage();
+// Disinfection station at the delivery gate.
+box(scene,6,.24,4,MAT.blue,-45,.35,32,false);box(scene,5.3,.04,3.4,MAT.water,-45,.51,32,false);
+for(let x of [-49,-41]){box(scene,.4,5,.4,MAT.yellow,x,2.5,35);box(scene,1.1,.3,1.1,MAT.dark,x,4.85,35);}
+const stationLabel=textSprite('FOOTBATH',.9);stationLabel.position.set(-45,7.2,35);scene.add(stationLabel);
+
+const farmGroup=group(scene),penGroups=[],pigNodes=new Map(),bugs=[],workers=[];
+let currentCfg=null,currentSnapshot=null,selectedPen=0,lastEventStep=-1;
+const boxStudGeo=new THREE.CylinderGeometry(.18,.18,.13,10);
+function newPen(x,z,num){const g=group(farmGroup,x,0,z);g.userData.pen=num;
+ const soil=box(g,12.4,.35,14.3,num%2===0?MAT.soilAlt:MAT.soil,0,.17,0);
+ soil.userData.pen=num;
+ // Warm brick studs embedded in the pen floor.
+ const mesh=new THREE.InstancedMesh(boxStudGeo,MAT.soilStud,6*7);
+ const d=new THREE.Object3D();let n=0;for(let k=-3;k<=3;k++)for(let j=-2.5;j<=2.5;j++){d.position.set(j*1.9,.40,k*1.72);d.updateMatrix();mesh.setMatrixAt(n++,d.matrix);}
+ mesh.instanceMatrix.needsUpdate=true;g.add(mesh);
+ // Fence rails and end posts.
+ for(const y of [1.12,1.90]){
+  for(const zLine of [-7.18,7.18])box(g,12.7,.16,.17,y===1.90?MAT.fence:MAT.fenceShade,0,y,zLine);
+  for(const xLine of [-6.27,6.27])box(g,.17,.16,14.5,y===1.90?MAT.fence:MAT.fenceShade,xLine,y,0);
+ }
+ for(let j=-3;j<=3;j++)for(const zLine of [-7.18,7.18]){
+  box(g,.32,2.15,.32,MAT.white,j*2.1,1.11,zLine);
+  cyl(g,.22,.22,.14,MAT.fence,j*2.1,2.25,zLine);
+ }
+ for(let j=-3;j<=3;j++)for(const xLine of [-6.27,6.27])box(g,.32,2.15,.32,MAT.white,xLine,1.11,j*2.15);
+ // Feed trough / water station.
+ box(g,3.4,.55,1.35,MAT.blue,-2.35,.65,-5.3);box(g,2.85,.11,.85,MAT.dark,-2.35,.96,-5.3);
+ for(let j=0;j<5;j++)box(g,.34,.27,.34,MAT.feed,-3.55+j*.6,1.08,-5.3);
+ cyl(g,1.0,1.0,.53,MAT.blue,3.5,.62,-5.1,16);cyl(g,.82,.82,.04,MAT.water,3.5,.91,-5.1,16);
+ const label=textSprite('PEN '+String(num).padStart(2,'0'),.78);label.position.set(0,4,-7.4);g.add(label);
+ // No pen has free-ranging pigs; every pig stays within this fenced area.
+ penGroups.push({group:g,center:{x,z},num,soil});
+ return g;}
+
+// Pig pieces share geometries and materials for efficiency.
+const pigGeo={body:new THREE.BoxGeometry(.95,.69,1.21),head:new THREE.BoxGeometry(.82,.76,.65),leg:new THREE.BoxGeometry(.22,.39,.24),snout:new THREE.BoxGeometry(.47,.34,.25),ear:new THREE.ConeGeometry(.21,.34,4),eyes:new THREE.SphereGeometry(.075,7,5),stud:new THREE.CylinderGeometry(.19,.19,.16,10),tail:new THREE.TorusGeometry(.15,.055,5,8,Math.PI*1.5)};
+function makePig(id,pen,origin){const pig=group(farmGroup);const size=.9+(id%5)*.03;pig.scale.setScalar(size);
+ const m=HEALTH.S;
+ const body=new THREE.Mesh(pigGeo.body,m);body.position.set(0,.87,0);body.castShadow=true;pig.add(body);
+ const head=new THREE.Mesh(pigGeo.head,m);head.position.set(0,.98,-.68);head.castShadow=true;pig.add(head);
+ const snout=new THREE.Mesh(pigGeo.snout,MAT.pink);snout.position.set(0,.92,-1.13);pig.add(snout);
+ for(const x of [-.26,.26]){
+  const ear=new THREE.Mesh(pigGeo.ear,m);ear.position.set(x,1.53,-.78);ear.rotation.y=Math.PI/4;pig.add(ear);
+  const eye=new THREE.Mesh(pigGeo.eyes,MAT.dark);eye.position.set(x*.95,1.10,-1.02);pig.add(eye);
+ }
+ for(const x of [-.31,.31])for(const z of [-.38,.36]){const leg=new THREE.Mesh(pigGeo.leg,m);leg.position.set(x,.33,z);leg.castShadow=true;pig.add(leg);}
+ const stud=new THREE.Mesh(pigGeo.stud,m);stud.position.set(0,1.28,.14);pig.add(stud);
+ const tail=new THREE.Mesh(pigGeo.tail,MAT.pink);tail.position.set(0,1.0,.70);tail.rotation.y=Math.PI/2;pig.add(tail);
+ const status=sphere(pig,.16,MAT.redRoof,0,2.10,0);status.visible=false;
+ pig.traverse(obj=>{if(obj.isMesh)obj.userData={pig:id,pen};});
+ pig.userData={pig:id,pen,body,head,stud,status};
+ pigNodes.set(id,pig);pig.position.copy(origin);return pig;}
+function makeWorker(x,z,j=0){const worker=group(scene,x,0,z);
+ for(const dx of [-.38,.38])box(worker,.35,1.1,.45,MAT.dark,dx,.55,.03);
+ box(worker,1.3,1.6,.86,MAT.bodyBlue,0,1.95,0);
+ for(const dx of [-.85,.85])box(worker,.35,1.5,.45,MAT.yellow,dx,1.98,0);
+ cyl(worker,.52,.52,1.0,MAT.yellow,0,3.30,0,12);
+ cyl(worker,.8,.8,.25,MAT.feed,0,3.86,0,12);
+ box(worker,1.1,.28,.9,MAT.feed,0,4.12,0);
+ if(j===0){box(worker,.42,.65,.45,MAT.dark,1.07,1.4,0);}
+ worker.userData.baseX=x;workers.push(worker);return worker;}
+makeWorker(-18,0,0);makeWorker(22,.5,1);
+function makeTruck(){const t=group(scene,-35,0,39);
+ box(t,9.0,4.3,4.25,MAT.white,-1.8,3,0);
+ box(t,3.8,3.2,4.15,MAT.blue,4.3,2.4,0);
+ box(t,.17,1.5,3.35,MAT.window,6.28,2.82,0);
+ box(t,9.1,.25,4.25,MAT.fenceShade,-1.8,5.35,0);
+ for(const dx of [-4.4,-.6,4.3])for(const dz of [-2.12,2.12]){
+  const wheel=cyl(t,1.0,1.0,.65,MAT.dark,dx,.95,dz,12);wheel.rotation.x=Math.PI/2;
+  const hub=cyl(t,.46,.46,.66,MAT.fenceShade,dx,.95,dz,12);hub.rotation.x=Math.PI/2;
+ }
+ const label=textSprite('FARM DELIVERY',.62,'#1a3c4b','#d8fbfd');label.position.set(-1.5,3.1,2.27);t.add(label);
+ return t;}
+const truck=makeTruck();
+// Vector icons are only visible in the vector and mixed visualization modes.
+for(let i=0;i<25;i++){const v=group(scene,0,.5,0);const color=new THREE.MeshStandardMaterial({color:0xa77ff9,emissive:0x773ecf,emissiveIntensity:.38});
+ sphere(v,.17,color);for(const dx of [-.16,.16])for(const dz of [-.12,.12]){
+  const leg=box(v,.15,.035,.04,MAT.dark,dx,.0,dz,false);leg.rotation.y=(dx>0?1:-1)*.5;
+ }v.userData.index=i;bugs.push(v);}
+function rebuild(cfg,snap){while(penGroups.length){const p=penGroups.pop();farmGroup.remove(p.group);}
+ for(const pig of pigNodes.values())farmGroup.remove(pig);pigNodes.clear();
+ const cols=Math.min(5,Math.ceil(cfg.pens/2)),rows=Math.ceil(cfg.pens/cols);
+ for(let p=0;p<cfg.pens;p++){const row=Math.floor(p/cols),col=p%cols;newPen((col-(cols-1)/2)*14.7,(row-(rows-1)/2)*17.6,p+1);}
+ const members={};for(const item of snap.pigs){(members[item.pen]||=[]).push(item);}
+ for(const item of snap.pigs){const arr=members[item.pen],j=arr.indexOf(item),colsPig=Math.ceil(Math.sqrt(arr.length*1.1));
+  const rowsPig=Math.ceil(arr.length/colsPig),cx=j%colsPig,rz=Math.floor(j/colsPig);
+  const lx=(cx-(colsPig-1)/2)*1.57,lz=(rz-(rowsPig-1)/2)*1.73;
+  const c=penGroups[item.pen-1].center;
+  const pig=makePig(item.id,item.pen,new THREE.Vector3(c.x+lx,0,c.z+lz));
+  pig.userData.localX=lx;pig.userData.localZ=lz;
+ }
+ currentCfg={pens:cfg.pens,population:cfg.population};
+}
+function update(snap,cfg){if(!currentCfg||currentCfg.pens!==cfg.pens||currentCfg.population!==cfg.population)rebuild(cfg,snap);
+ const prev=currentSnapshot;currentSnapshot=snap;
+ for(const item of snap.pigs){const pig=pigNodes.get(item.id);if(!pig)continue;const data=pig.userData;const material=HEALTH[item.state]||HEALTH.S;
+  pig.visible=item.state!=='D'&&item.state!=='R';
+  pig.children.forEach(mesh=>{if(mesh.material===HEALTH.S||Object.values(HEALTH).includes(mesh.material))mesh.material=material;});
+  data.status.visible=item.state==='I'||item.state==='E';
+  data.status.material=item.state==='I'?MAT.redRoof:MAT.feed;
+ }
+ for(const pen of penGroups){const info=snap.pen_info?.[pen.num-1];pen.soil.material=(selectedPen===pen.num)?MAT.feed:(info?.infectious?MAT.soilAlt:MAT.soil);}
+ const vectorMode=cfg.pathway==='vector'||cfg.pathway==='all';
+ for(let i=0;i<bugs.length;i++){const bug=bugs[i];bug.visible=vectorMode;if(!vectorMode)continue;
+  const pen=penGroups[i%penGroups.length];if(!pen)continue;
+  bug.userData.baseX=pen.center.x;bug.userData.baseZ=pen.center.z;}
+ if(prev&&snap.step>lastEventStep&&snap.events?.length){
+  const newEvents=snap.events.filter(e=>e.day*6+e.hour/4 > (prev.day||0)*6+(prev.hour||0)/4);
+  for(const e of newEvents.slice(0,4))emitArc(e);
+ }
+ lastEventStep=snap.step;
+}
+const arcs=[];
+function emitArc(event){const target=pigNodes.get(event.pig);if(!target)return;const pt=target.position;
+ const from=event.route==='direct'?new THREE.Vector3(pt.x+4.5,1,pt.z+1):event.route==='indirect'?new THREE.Vector3(pt.x-2.7,2,pt.z-4):new THREE.Vector3(pt.x+3,2,pt.z+3);
+ const to=new THREE.Vector3(pt.x,1.5,pt.z);
+ const curve=new THREE.QuadraticBezierCurve3(from,new THREE.Vector3((from.x+to.x)/2,5.5,(from.z+to.z)/2),to);
+ const mesh=new THREE.Mesh(new THREE.TubeGeometry(curve,18,.075,6,false),new THREE.MeshBasicMaterial({color:event.route==='direct'?0xff4d66:event.route==='indirect'?0x49c9ff:0xc899ff,transparent:true,opacity:.92}));
+ scene.add(mesh);arcs.push({mesh,life:2.0});}
+const raycaster=new THREE.Raycaster(),mouse=new THREE.Vector2();
+renderer.domElement.addEventListener('pointerup',ev=>{if(Math.abs(ev.movementX)>4||Math.abs(ev.movementY)>4)return;
+ const r=renderer.domElement.getBoundingClientRect();mouse.x=((ev.clientX-r.left)/r.width)*2-1;mouse.y=-((ev.clientY-r.top)/r.height)*2+1;
+ raycaster.setFromCamera(mouse,camera);const list=[];for(const pen of penGroups){list.push(pen.soil);pen.group.traverse(o=>{if(o.isMesh&&o!==pen.soil)list.push(o);});}for(const p of pigNodes.values())p.traverse(o=>{if(o.isMesh)list.push(o);});
+ const hits=raycaster.intersectObjects(list,false);
+ let pen=hits.find(hit=>hit.object.userData?.pen)?.object?.userData?.pen;
+ if(!pen){const first=hits.find(hit=>hit.object.parent?.userData?.pen);pen=first?.object.parent.userData.pen;}
+ if(pen){selectedPen=pen;window.ASFSelectPen?.(pen);if(currentSnapshot&&currentCfg)for(const p of penGroups){const info=currentSnapshot.pen_info?.[p.num-1];p.soil.material=p.num===selectedPen?MAT.feed:(info?.infectious?MAT.soilAlt:MAT.soil);}}
+});
+function animate(){requestAnimationFrame(animate);const time=performance.now()*.001;
+ if(currentSnapshot){for(const pig of pigNodes.values()){
+  const p=penGroups[pig.userData.pen-1];if(!p)continue;
+  const lx=pig.userData.localX,lz=pig.userData.localZ,activity=currentSnapshot.situation;
+  let x=lx,z=lz;
+  if(activity==='Feeding time'){z=lz*.46-2.5;x=lx*.77-1.2;}
+  else if(activity==='Drinking'){z=lz*.52-2.2;x=lx*.58+2.0;}
+  else if(activity==='Evening rest'){x=lx*.8;z=lz*.8;}
+  pig.position.x=THREE.MathUtils.lerp(pig.position.x,p.center.x+THREE.MathUtils.clamp(x+Math.sin(time*.65+pig.userData.pig)*.21,-5.1,5.1),.036);
+  pig.position.z=THREE.MathUtils.lerp(pig.position.z,p.center.z+THREE.MathUtils.clamp(z+Math.sin(time*.47+pig.userData.pig*.7)*.18,-5.6,5.6),.036);
+  pig.position.y=.012+Math.abs(Math.sin(time*1.8+pig.userData.pig))*.05;
+  pig.rotation.y=Math.sin(time*.25+pig.userData.pig)*.3;
+  pig.userData.status.position.y=2.1+Math.sin(time*3+pig.userData.pig)*.13;
+ }
+ for(let j=0;j<workers.length;j++){const w=workers[j];w.position.x=w.userData.baseX+Math.sin(time*.25+j*3)*16;w.position.z=Math.cos(time*.22+j*3)*1.2;
+  w.rotation.y=Math.sin(time*.25+j*3)>0?Math.PI/2:-Math.PI/2;}
+ truck.position.x=currentSnapshot.situation==='Cleaning & delivery'? -30+Math.sin(time*.3)*12:-37;
+ for(const bug of bugs)if(bug.visible){const i=bug.userData.index;bug.position.set(bug.userData.baseX+Math.sin(time*.8+i*2)*4, .67+Math.sin(time*3+i)*.35,bug.userData.baseZ+Math.cos(time*.7+i*.5)*4);}
+ }
+ for(let i=arcs.length-1;i>=0;i--){arcs[i].life-=.016;arcs[i].mesh.material.opacity=Math.max(0,arcs[i].life/2);if(arcs[i].life<=0){scene.remove(arcs[i].mesh);arcs[i].mesh.geometry.dispose();arcs[i].mesh.material.dispose();arcs.splice(i,1);}}
+ controls.update();renderer.render(scene,camera);
+}
+function resize(){const r=wrap.getBoundingClientRect();if(!r.width||!r.height)return;camera.aspect=r.width/r.height;camera.updateProjectionMatrix();renderer.setSize(r.width,r.height,false);}
+new ResizeObserver(resize).observe(wrap);resize();animate();
+window.ASFThree={update,resetCamera(){camera.position.copy(cameraHome);controls.target.set(-1,0,3);controls.update();}};
+window.dispatchEvent(new Event('asf-three-ready'));
+
+</script>
+</body></html>
