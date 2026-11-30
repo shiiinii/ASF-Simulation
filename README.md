@@ -2,8 +2,6 @@
 
 A playable **real 3D toy-brick pig farm**, powered by **Three.js** in the browser and the single Python / FastAPI stochastic simulation engine. The project also includes a **Streamlit research dashboard** that calls the same FastAPI endpoints for runs, analysis, and exports. The farm includes selectable pens, health-colored pigs, animated workers, feed and water stations, a camera, live analytics, a run recorder, and the 3×3 experiment.
 
-> **Research prototype, not a predictive tool.** The disease coefficients, vector assumptions, event animations, and intervention effectiveness are illustrative. Do not use the app to predict a real outbreak or make veterinary decisions. This version has internal verification tests, **not** field validation.
-
 ## Quick start (Windows + VS Code)
 
 1. Extract `asf_3d_threejs_fastapi.zip` and open the extracted folder in VS Code.
